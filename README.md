@@ -1,15 +1,19 @@
 # 🛒 E-Commerce Backend Application
 
-A hands-on backend development project built using **Java and Spring Boot**, focused on developing RESTful APIs and understanding real-world backend application architecture.
+A backend application built using **Java and Spring Boot**, focused on developing RESTful APIs, implementing layered architecture, and integrating database operations through hands-on development.
 
-The project is being developed incrementally, starting with User Management APIs and progressing towards database integration, complete E-Commerce functionality, Docker containerization, and Microservices architecture.
+The project is being developed incrementally, starting with User Management APIs and database integration, with plans to expand into a complete E-Commerce backend system.
 
 ## 🛠️ Technology Stack
 
 **Currently Used**
-- Java
+
+- Java 21
 - Spring Boot
 - Spring MVC
+- Spring Data JPA
+- Hibernate
+- H2 Database
 - REST APIs
 - ResponseEntity
 - Postman
@@ -17,9 +21,7 @@ The project is being developed incrementally, starting with User Management APIs
 - Maven
 
 **Planned Technologies**
-- Spring Data JPA
-- Hibernate
-- H2 Database
+
 - PostgreSQL
 - Spring Boot Actuator
 - Docker
@@ -27,56 +29,57 @@ The project is being developed incrementally, starting with User Management APIs
 - Microservices
 - API Gateway
 
-## ✅ Current Implementation
+## ✅ Features Implemented
 
-### Phase 1: Project Setup & User Management APIs
+### User Management
 
-Completed and tested the initial User Management module.
+- Create a new user
+- Retrieve all users
+- Retrieve a user by ID
+- Update existing user details
 
-Implemented functionality:
-- Fetch all users
-- Create new users
-- Fetch a single user
-- Update existing users
-- Service layer implementation
-- Unique ID management
-- REST API development using Spring MVC
-- HTTP response handling using ResponseEntity
+### Backend Implementation
 
-**API Testing:** Implemented endpoints have been tested successfully using Postman.
+- RESTful API development using Spring MVC
+- Layered architecture: Controller, Service, and Repository
+- Constructor-based dependency injection
+- Spring Data JPA and Hibernate integration
+- H2 in-memory database configuration
+- Repository operations using `JpaRepository`
+- Automatic primary key generation
+- HTTP response handling using `ResponseEntity`
+- API testing using Postman
 
-## 🚀 Development Roadmap
+## 🔗 API Endpoints
 
-### Phase 2: Data Access with JPA & Hibernate
-- H2 database configuration
-- JPA and Hibernate integration
-- Entity and repository implementation
-- User-Address relationships
-- Data Transfer Object (DTO) pattern
+**Base URL:** `/api/users`
 
-### Phase 3: E-Commerce Functionality
-- Product management and CRUD APIs
-- Shopping cart implementation
-- Adding and removing cart items
-- Order management
-- End-to-end order processing
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/users` | Retrieve all users |
+| GET | `/api/users/{id}` | Retrieve a user by ID |
+| POST | `/api/users` | Create a new user |
+| PUT | `/api/users/{id}` | Update user details |
 
-### Phase 4: Monitoring & DevOps
-- Spring Boot Actuator
-- Application health monitoring
-- Metrics and logging
-- Docker image and container creation
-- Docker Compose
-- PostgreSQL integration
+## 🏗️ Application Architecture
 
-### Phase 5: Microservices Architecture
-- Transition from monolithic to microservices architecture
-- User Service
-- Product Service
-- Order Service
-- API Gateway
-- Docker Compose orchestration
-- Service integration and deployment testing
+The application follows a layered architecture to separate request handling, business logic, and database operations.
+
+```text
+              Client / Postman
+                     |
+                     v
+               UserController
+                     |
+                     v
+                 UserService
+                     |
+                     v
+               UserRepository
+                     |
+                     v
+                H2 Database
+```
 
 ## 📂 Project Structure
 
@@ -89,52 +92,71 @@ ecom-application/
 │   │   │   ├── EcomApplication.java
 │   │   │   ├── User.java
 │   │   │   ├── UserController.java
-│   │   │   └── UserService.java
+│   │   │   ├── UserService.java
+│   │   │   └── UserRepository.java
 │   │   │
 │   │   └── resources/
+│   │       └── application.properties
 │   │
 │   └── test/
 │
-├── .mvn/
 ├── pom.xml
 ├── mvnw
 ├── mvnw.cmd
 └── .gitignore
 ```
 
-## ▶️ Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
-- Java JDK 17
+
+- JDK 21
 - IntelliJ IDEA
 - Maven
 - Git
 
-### Clone the repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/imayeshakhatoon/E-Commerce_application.git
+cd E-Commerce_application
 ```
 
-### Open the project
-Import the project into IntelliJ IDEA as a Maven project.
+### Run the Application
 
-### Run the application
+1. Open the project in IntelliJ IDEA.
+2. Import it as a Maven project.
+3. Run `EcomApplication.java`.
 
-Run `EcomApplication.java` from IntelliJ IDEA.
+The Spring Boot application will start locally.
 
 ## 🧪 API Testing
 
-Postman is used to test the implemented REST API endpoints, inspect HTTP responses, and verify endpoint functionality.
+Postman is used to test the User Management APIs and verify HTTP responses.
 
-## 🎯 Project Objective
+The H2 Console is used to inspect database records during development.
 
-The objective is to strengthen practical Java backend development skills by building an E-Commerce application step by step, understanding backend architecture, implementing REST APIs, and gradually exploring database management, containerization, and distributed systems.
+## 🗺️ Development Roadmap
 
-## 👩‍💻 Development Approach
+- [x] Project setup and configuration
+- [x] User Management REST APIs
+- [x] Spring Data JPA integration
+- [x] H2 database integration
+- [ ] Product Management APIs
+- [ ] Shopping Cart functionality
+- [ ] Order Management
+- [ ] PostgreSQL integration
+- [ ] Spring Boot Actuator and monitoring
+- [ ] Docker and Docker Compose
+- [ ] Microservices architecture
+- [ ] API Gateway
 
-This is an evolving learning project. Features are implemented, tested, and documented as development progresses.
+## 📌 Project Status
 
-**Current milestone:** User Management REST APIs — Completed and tested.
+**Currently in Development**
 
-More functionality will be added as the project evolves.
+User Management APIs and H2 database integration have been implemented and tested. The next development phase will focus on Product Management APIs.
+
+---
+
+**Built with Java and Spring Boot | Learning by building, implementing, and testing.**
