@@ -1,162 +1,184 @@
-# 🛒 E-Commerce Backend Application
+# E-Commerce Backend Application
 
-A backend application built using **Java and Spring Boot**, focused on developing RESTful APIs, implementing layered architecture, and integrating database operations through hands-on development.
+A backend application built using Java and Spring Boot, focused on developing REST APIs and implementing a layered architecture with Spring Data JPA and Hibernate.
 
-The project is being developed incrementally, starting with User Management APIs and database integration, with plans to expand into a complete E-Commerce backend system.
+The project is currently under development, with User Management and the initial Product Management module forming the current foundation.
 
-## 🛠️ Technology Stack
+## Tech Stack
 
-**Currently Used**
+- **Language:** Java 21
+- **Framework:** Spring Boot 4.1.2
+- **Backend:** Spring MVC, REST APIs
+- **Persistence:** Spring Data JPA, Hibernate
+- **Database:** H2 (in-memory)
+- **Build Tool:** Maven
+- **Libraries:** Lombok
+- **API Testing:** Postman
+- **Version Control:** Git and GitHub
 
-- Java 21
-- Spring Boot
-- Spring MVC
-- Spring Data JPA
-- Hibernate
-- H2 Database
-- REST APIs
-- ResponseEntity
-- Postman
-- Git & GitHub
-- Maven
+## Implemented Modules
 
-**Planned Technologies**
+### 1. User Management
 
-- PostgreSQL
-- Spring Boot Actuator
-- Docker
-- Docker Compose
-- Microservices
-- API Gateway
+- User entity and persistence layer
+- User creation and retrieval API foundation
+- Request and response DTOs
+- User role enum
+- Address entity and relationship
+- Controller, Service, and Repository separation
 
-## ✅ Features Implemented
+### 2. Product Management — Initial Implementation
 
-### User Management
+- Product entity
+- Product Repository
+- Product Service
+- Product Controller foundation
+- Product request and response DTOs
+- Product attributes including name, description, price, category, stock quantity, and image URL
+- Hibernate creation and update timestamps
 
-- Create a new user
-- Retrieve all users
-- Retrieve a user by ID
-- Update existing user details
+*Product API functionality is still being developed and requires endpoint-level testing.*
 
-### Backend Implementation
+## Project Architecture
 
-- RESTful API development using Spring MVC
-- Layered architecture: Controller, Service, and Repository
-- Constructor-based dependency injection
-- Spring Data JPA and Hibernate integration
-- H2 in-memory database configuration
-- Repository operations using `JpaRepository`
-- Automatic primary key generation
-- HTTP response handling using `ResponseEntity`
-- API testing using Postman
-
-## 🔗 API Endpoints
-
-**Base URL:** `/api/users`
-
-| HTTP Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/users` | Retrieve all users |
-| GET | `/api/users/{id}` | Retrieve a user by ID |
-| POST | `/api/users` | Create a new user |
-| PUT | `/api/users/{id}` | Update user details |
-
-## 🏗️ Application Architecture
-
-The application follows a layered architecture to separate request handling, business logic, and database operations.
+The application follows a layered architecture:
 
 ```text
-              Client / Postman
-                     |
-                     v
-               UserController
-                     |
-                     v
-                 UserService
-                     |
-                     v
-               UserRepository
-                     |
-                     v
-                H2 Database
+Client / Postman
+       |
+       v
+Controller Layer
+       |
+       v
+Service Layer
+       |
+       v
+Repository Layer
+       |
+       v
+Spring Data JPA / Hibernate
+       |
+       v
+H2 Database
 ```
 
-## 📂 Project Structure
+### Package Structure
 
 ```text
-ecom-application/
+src/main/java/com/app/ecom/
 │
-├── src/
-│   ├── main/
-│   │   ├── java/com/app/ecom/
-│   │   │   ├── EcomApplication.java
-│   │   │   ├── User.java
-│   │   │   ├── UserController.java
-│   │   │   ├── UserService.java
-│   │   │   └── UserRepository.java
-│   │   │
-│   │   └── resources/
-│   │       └── application.properties
-│   │
-│   └── test/
+├── controller/
+│   ├── UserController.java
+│   └── ProductController.java
 │
-├── pom.xml
-├── mvnw
-├── mvnw.cmd
-└── .gitignore
+├── service/
+│   ├── UserService.java
+│   └── ProductService.java
+│
+├── repository/
+│   ├── UserRepository.java
+│   └── ProductRepository.java
+│
+├── model/
+│   ├── User.java
+│   ├── Product.java
+│   ├── Address.java
+│   └── UserRole.java
+│
+├── dto/
+│   ├── UserRequest.java
+│   ├── UserResponse.java
+│   ├── ProductRequest.java
+│   ├── ProductResponse.java
+│   └── AddressDTO.java
+│
+└── EcomApplication.java
 ```
 
-## 🚀 Getting Started
+## Testing and Verification
+
+The project has been compiled and tested using Maven.
+
+Verified so far:
+
+- Maven build completed successfully.
+- Spring Boot application context started successfully during testing.
+- H2 database initialized.
+- Hibernate generated the User, Product, and Address tables.
+- Two JPA repository interfaces were detected.
+- One test executed successfully with no failures.
+
+These results verify the current build and application-context test. Individual API endpoints still need further testing.
+
+## Getting Started
 
 ### Prerequisites
 
-- JDK 21
-- IntelliJ IDEA
+- Java 21
 - Maven
-- Git
+- IntelliJ IDEA (recommended)
+- Postman
 
 ### Clone the Repository
 
 ```bash
 git clone https://github.com/imayeshakhatoon/E-Commerce_application.git
+```
+
+### Navigate to the Project
+
+```bash
 cd E-Commerce_application
+```
+
+### Run Tests
+
+On Windows:
+
+```powershell
+.\mvnw.cmd test
 ```
 
 ### Run the Application
 
-1. Open the project in IntelliJ IDEA.
-2. Import it as a Maven project.
-3. Run `EcomApplication.java`.
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-The Spring Boot application will start locally.
+## Database
 
-## 🧪 API Testing
+The project currently uses an H2 in-memory database.
 
-Postman is used to test the User Management APIs and verify HTTP responses.
+Database tables are generated through Hibernate based on the JPA entity mappings. Since the database is in-memory, its data is reset when the application restarts.
 
-The H2 Console is used to inspect database records during development.
+## Project Roadmap
 
-## 🗺️ Development Roadmap
-
-- [x] Project setup and configuration
-- [x] User Management REST APIs
-- [x] Spring Data JPA integration
+- [x] Spring Boot project setup
+- [x] User entity and repository foundation
+- [x] User Management API foundation
 - [x] H2 database integration
-- [ ] Product Management APIs
-- [ ] Shopping Cart functionality
-- [ ] Order Management
+- [x] JPA and Hibernate integration
+- [x] Layered package structure
+- [x] Request and response DTOs
+- [x] Initial Product Management implementation
+- [x] Successful Maven test execution
+- [ ] Complete and test Product APIs
+- [ ] Shopping Cart module
+- [ ] Order Management module
 - [ ] PostgreSQL integration
+- [ ] Exception handling and validation
 - [ ] Spring Boot Actuator and monitoring
-- [ ] Docker and Docker Compose
+- [ ] Docker integration
 - [ ] Microservices architecture
-- [ ] API Gateway
 
-## 📌 Project Status
+## Current Status
 
-**Currently in Development**
+**In Progress**
 
-User Management APIs and H2 database integration have been implemented and tested. The next development phase will focus on Product Management APIs.
+This project is being developed incrementally to strengthen practical understanding of Java backend development, REST API design, Spring Boot, JPA, Hibernate, and database integration.
 
----
+## Author
 
-**Built with Java and Spring Boot | Learning by building, implementing, and testing.**
+**Ayesha Khatoon**
+
+GitHub: https://github.com/imayeshakhatoon
